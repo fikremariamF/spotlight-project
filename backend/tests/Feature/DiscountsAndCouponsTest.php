@@ -219,7 +219,7 @@ class DiscountsAndCouponsTest extends TestCase
             [['code' => 'SAVE10', 'kind' => 'amount', 'amount_off' => '500'], 'min_items', 'minimum spend above the amount'],
             [['code' => 'SAVE10', 'kind' => 'amount', 'amount_off' => '500', 'min_items' => '500'], 'min_items', 'minimum spend above the amount'],
             [['code' => 'SAVE10', 'kind' => 'amount', 'amount_off' => '0.5', 'min_items' => '100'], 'amount_off', 'at least 1 birr'],
-            [['code' => 'SAVE10', 'starts_on' => '2026-12-10', 'ends_on' => '2026-12-01'], 'ends_on', 'before the first day'],
+            [['code' => 'SAVE10', 'starts_on' => now('Africa/Addis_Ababa')->addDays(20)->toDateString(), 'ends_on' => now('Africa/Addis_Ababa')->addDays(10)->toDateString()], 'ends_on', 'before the first day'],
             [['code' => 'SAVE10', 'ends_on' => now('Africa/Addis_Ababa')->subDay()->toDateString()], 'ends_on', 'in the past'],
             [['code' => 'SAVE10', 'max_discount' => '0.5'], 'max_discount', 'at least 1 birr'],
         ] as [$input, $field, $message]) {
